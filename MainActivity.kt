@@ -12,6 +12,16 @@ class MainActivity : ComponentActivity() {
     @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val crash = java.io.File(filesDir, "crash.txt")
+if (crash.exists()) {
+    val txt = crash.readText(); crash.delete()
+    setContentView(android.widget.ScrollView(this).apply {
+        addView(android.widget.TextView(this@MainActivity).apply {
+            text = txt; textSize = 11f; setTextIsSelectable(true); setPadding(24, 48, 24, 24)
+        })
+    })
+    return
+}
         enableEdgeToEdge()
         Prefs.init(this); Store.init(this)
         val shared = mutableListOf<Uri>()
